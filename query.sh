@@ -22,7 +22,7 @@ curl -s -i -X QUERY "$HOST/feed" \
   --data "q=foo&limit=10&sort=-published"
 echo -e "\n"
 
-echo "sophisticated JSONPath body"
+echo "sending sophisticated JSONPath body"
 curl -s -i -X QUERY "$HOST/errata.json" \
   -H "Content-Type: application/jsonpath" \
   --data '$..[?@.status=="Rejected" && @.submit_date>"2024"]["doc-id"]'
